@@ -1,0 +1,4 @@
+Linux 6.18.57 x86_64
+SCTBench=/workspace/scratch/57c209e400ba/sct-upstream  idiom Maple=/workspace/scratch/57c209e400ba/maple-upstream  SCTBench schedule cap=10000 per repetition  exploration seconds=240  reps=3
+Checking the pinned Pin before any workload
+E:6.18 is not a supported linux release
