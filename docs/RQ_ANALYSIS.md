@@ -46,9 +46,10 @@ bug-finding tool (PCT, IPB, Maple, ...) was executed. Those SOTA baselines are
 **handled by other group members**; they are out of scope for this commit. The
 author image does not ship PCT/IPB/Maple binaries, and the paper's published
 Table 2 numbers are used only as an external reference, not as a reproduced
-head-to-head comparison. Two programs differ in buggy-interleaving counts
-(e.g. 95 vs 144 on stack): that metric depends on how long exploration continues
-after the first failure and on kernel timing, not on bug-finding ability.
+head-to-head comparison. The buggy-interleaving counts in the eight-program table differ
+for seven programs. Only deadlock01 matches (6 versus 6). This column counts
+failures over the full exploration and includes the timeouts recorded for the
+two deadlock benchmarks.
 Verdict for this batch: PERIOD detected the target bug in all eight tested programs. Comparing its bug-finding performance with the six baseline methods requires measurements from those methods.
 
 ### Three-run PERIOD comparison with Table 2
@@ -63,7 +64,7 @@ We ran PERIOD three times on each of three SCTBench programs, with a budget of 1
 
 For bluetooth_driver, both measurements matched Table 2. For account, the total was 65 in every run, but the first failure occurred later on average than in the paper. For circular_buffer, all three runs found the first failure at schedule 17, matching the paper, while exploring 297 fewer schedules on average.
 
-[Run summary and logs](../results/rq-rq2-20261126T190054Z-1/)
+[Run summary and logs](../results/rq-rq2-20261126T190054Z-1/) · [Six-baseline comparison and figure](../results/rq2-comparison/RQ2_SUMMARY.md)
 
 ## RQ3 — Hyperparameter sensitivity: bug depth d x period bound
 
