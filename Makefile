@@ -14,7 +14,7 @@ help:
 	@echo "  single       Alias for extension"
 	@echo "  extension-depth  Earlier single-factor depth-bound sweep (reference)"
 	@echo "  rq           Run all four RQ experiments (RQ1 already in experiments)"
-	@echo "  rq2/rq3/rq4  Run a single RQ: bug finding / d x period grid / SCHED_DEADLINE overhead"
+	@echo "  rq2/rq3/rq4  Bug finding / SCHED_DEADLINE overhead (paper RQ3) / d x period grid (RQ4)"
 	@echo "  ca           Run all four Critical-Analysis parts (scalability/compatibility/security/reproducibility)"
 	@echo "  ca1/ca2/ca3/ca4  Run a single CA part"
 	@echo "  figures      Regenerate SVG charts from archived CSVs (no Docker)"
@@ -52,10 +52,10 @@ rq2:
 	bash scripts/run-rq.sh --suite rq2
 
 rq3:
-	bash scripts/run-rq.sh --suite rq3
+	bash scripts/run-rq.sh --suite overhead
 
 rq4:
-	bash scripts/run-rq.sh --suite rq4
+	bash scripts/run-rq.sh --suite grid
 
 ca:
 	bash scripts/run-ca.sh

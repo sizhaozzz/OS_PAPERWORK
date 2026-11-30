@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Summarize RQ2/RQ3/Critical-Analysis logs into CSV + JSON reports."""
+"""Summarize RQ2/RQ3/RQ4 logs into CSV + JSON reports.
+
+Paper-aligned labels: RQ3 = SCHED_DEADLINE overhead, RQ4 = d x period grid.
+The internal keys rq3/rq4 below are collector-side labels kept unchanged so
+that archived 2026-11-24 bundles and make verify remain byte-compatible:
+internal rq3 = grid (now RQ4), internal rq4 = overhead (now RQ3).
+"""
 import json
 import re
 import sys

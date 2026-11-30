@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 920 560" role="img">
+<title>PERIOD-only slowdown vs native (10 CVEs)</title>
+<desc>Log-scale slowdown of PERIOD controlled execution over native execution for 10 CVE benchmarks, measured on WSL2 kernel 6.18.</desc>
+<rect x="0" y="0" width="920" height="560" fill="#ffffff"/>
+<text x="32" y="40" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">PERIOD overhead vs native execution</text>
+<text x="32" y="64" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#555">10 CVE benchmarks, WSL2 kernel 6.18, log10 scale. Higher = slower.</text>
+<line x1="215.0" y1="92" x2="215.0" y2="500" stroke="#e0e0e0" stroke-width="1"/>
+<text x="215.0" y="520" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#777" text-anchor="middle">10^4</text>
+<line x1="537.5" y1="92" x2="537.5" y2="500" stroke="#e0e0e0" stroke-width="1"/>
+<text x="537.5" y="520" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#777" text-anchor="middle">10^5</text>
+<line x1="860.0" y1="92" x2="860.0" y2="500" stroke="#e0e0e0" stroke-width="1"/>
+<text x="860.0" y="520" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#777" text-anchor="middle">10^6</text>
+<line x1="215" y1="92" x2="215" y2="500" stroke="#2e7d32" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="221" y="84" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#2e7d32">paper Fig.7: 2-30x (off scale)</text>
+<text x="205" y="118.1" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333" text-anchor="end">CVE 2017-15265</text>
+<rect x="215" y="99.3" width="135.6" height="26.1" fill="#c0392b" rx="2"/>
+<text x="356.6" y="118.1" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#1a1a1a">26323x</text>
+<text x="205" y="158.9" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333" text-anchor="end">CVE 2013-1792</text>
+<rect x="215" y="140.1" width="152.4" height="26.1" fill="#c0392b" rx="2"/>
+<text x="373.4" y="158.9" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#1a1a1a">29690x</text>
+<text x="205" y="199.7" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333" text-anchor="end">CVE 2016-9806</text>
+<rect x="215" y="180.9" width="302.7" height="26.1" fill="#c0392b" rx="2"/>
+<text x="523.7" y="199.7" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#1a1a1a">86816x</text>
+<text x="205" y="240.5" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333" text-anchor="end">CVE 2016-1973</text>
+<rect x="215" y="221.7" width="349.9" height="26.1" fill="#c0392b" rx="2"/>
+<text x="570.9" y="240.5" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#1a1a1a">121618x</text>
+<text x="205" y="281.3" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333" text-anchor="end">CVE 2016-1972</text>
+<rect x="215" y="262.5" width="362.5" height="26.1" fill="#c0392b" rx="2"/>
+<text x="583.5" y="281.3" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#1a1a1a">133091x</text>
+<text x="205" y="322.1" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333" text-anchor="end">CVE 2011-2183</text>
+<rect x="215" y="303.3" width="467.4" height="26.1" fill="#c0392b" rx="2"/>
+<text x="688.4" y="322.1" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#1a1a1a">281298x</text>
+<text x="205" y="362.9" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333" text-anchor="end">CVE 2009-3547</text>
+<rect x="215" y="344.1" width="508.2" height="26.1" fill="#c0392b" rx="2"/>
+<text x="729.2" y="362.9" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#1a1a1a">376635x</text>
+<text x="205" y="403.7" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333" text-anchor="end">CVE 2015-7550</text>
+<rect x="215" y="384.9" width="509.4" height="26.1" fill="#c0392b" rx="2"/>
+<text x="730.4" y="403.7" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#1a1a1a">379883x</text>
+<text x="205" y="444.5" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333" text-anchor="end">CVE 2017-6346</text>
+<rect x="215" y="425.7" width="512.9" height="26.1" fill="#c0392b" rx="2"/>
+<text x="733.9" y="444.5" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#1a1a1a">389387x</text>
+<text x="205" y="485.3" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333" text-anchor="end">CVE 2016-7911</text>
+<rect x="215" y="466.5" width="521.2" height="26.1" fill="#c0392b" rx="2"/>
+<text x="742.2" y="485.3" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#1a1a1a">413067x</text>
+<text x="32" y="538" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#666">native = Dry_Run=1 DBDS_Run=0 (median of 10); PERIOD = run_PDS.py -o (3 reps). slowdown = (total/schedule)/native.</text>
+<text x="32" y="552" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#666">WSL2-specific: SCHED_DEADLINE sched_yield() costs ~20 ms per call here (see RQ3a), dominating each schedule.</text>
+</svg>

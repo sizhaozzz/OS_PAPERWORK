@@ -1,0 +1,109 @@
+{
+  "method": "PERIOD-only overhead estimate (paper RQ3 / Fig.7, PERIOD arm)",
+  "native_baseline": "Dry_Run=1 DBDS_Run=0, shared-memory si->time (ns), 10 reps median",
+  "period_controlled": "run_PDS.py -o -y -d 3 -f 200, 3 reps, wall-clock / schedules",
+  "slowdown_formula": "(period_total_s / schedules) / native_ns_median",
+  "note": "WSL2 kernel 6.18; not comparable to paper's native-Ubuntu numbers or other CCT tools",
+  "results": [
+    {
+      "program": "CVE-2009-3547",
+      "status": "ok",
+      "native_ns_median": 2310.0,
+      "keypoints_M": 2.0,
+      "schedules": 6.0,
+      "period_total_s": 5.22016,
+      "period_per_sched_us": 870026.67,
+      "slowdown": 376634.9
+    },
+    {
+      "program": "CVE-2011-2183",
+      "status": "ok",
+      "native_ns_median": 2324.0,
+      "keypoints_M": 22.0,
+      "schedules": 202.0,
+      "period_total_s": 132.055,
+      "period_per_sched_us": 653737.62,
+      "slowdown": 281298.5
+    },
+    {
+      "program": "CVE-2013-1792",
+      "status": "ok",
+      "native_ns_median": 2457.0,
+      "keypoints_M": 8.0,
+      "schedules": 71.0,
+      "period_total_s": 5.1794,
+      "period_per_sched_us": 72949.3,
+      "slowdown": 29690.4
+    },
+    {
+      "program": "CVE-2015-7550",
+      "status": "ok",
+      "native_ns_median": 2075.0,
+      "keypoints_M": 3.0,
+      "schedules": 14.0,
+      "period_total_s": 11.0356,
+      "period_per_sched_us": 788257.14,
+      "slowdown": 379883.0
+    },
+    {
+      "program": "CVE-2016-1972",
+      "status": "ok",
+      "native_ns_median": 1236.0,
+      "keypoints_M": 9.0,
+      "schedules": 55.0,
+      "period_total_s": 9.04752,
+      "period_per_sched_us": 164500.36,
+      "slowdown": 133090.9
+    },
+    {
+      "program": "CVE-2016-1973",
+      "status": "ok",
+      "native_ns_median": 4531.0,
+      "keypoints_M": 5.0,
+      "schedules": 23.0,
+      "period_total_s": 12.6742,
+      "period_per_sched_us": 551052.17,
+      "slowdown": 121618.2
+    },
+    {
+      "program": "CVE-2016-7911",
+      "status": "ok",
+      "native_ns_median": 1848.0,
+      "keypoints_M": 4.0,
+      "schedules": 19.0,
+      "period_total_s": 14.5036,
+      "period_per_sched_us": 763347.37,
+      "slowdown": 413066.8
+    },
+    {
+      "program": "CVE-2016-9806",
+      "status": "ok",
+      "native_ns_median": 2233.0,
+      "keypoints_M": 5.0,
+      "schedules": 42.0,
+      "period_total_s": 8.14211,
+      "period_per_sched_us": 193859.76,
+      "slowdown": 86815.8
+    },
+    {
+      "program": "CVE-2017-15265",
+      "status": "ok",
+      "native_ns_median": 1822.0,
+      "keypoints_M": 11.0,
+      "schedules": 64.0,
+      "period_total_s": 3.06942,
+      "period_per_sched_us": 47959.69,
+      "slowdown": 26322.6
+    },
+    {
+      "program": "CVE-2017-6346",
+      "status": "ok",
+      "native_ns_median": 2272.0,
+      "keypoints_M": 10.0,
+      "schedules": 182.0,
+      "period_total_s": 161.013,
+      "period_per_sched_us": 884686.81,
+      "slowdown": 389386.8
+    }
+  ]
+}

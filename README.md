@@ -23,7 +23,7 @@ For C2, Table 2 reports PERIOD schedule counts of 27, 100, 225 and 2,350 for tho
 
 ### 1.3 Scope and current stage
 
-The scope covers all 10 CVE programs and four SCTBench reorder programs, compared with the paper's 10 CVE and 36 SCTBench programs. C1 uses PERIOD; C2 compares PERIOD with Serial. Other competing tools, Figure 7 runtime-overhead experiments and discovery of new bugs are outside this scope.
+The scope covers all 10 CVE programs and four SCTBench reorder programs, compared with the paper's 10 CVE and 36 SCTBench programs. C1 uses PERIOD; C2 compares PERIOD with Serial. Other competing tools, the cross-tool Figure 7 comparison and discovery of new bugs are outside this scope; a PERIOD-only overhead measurement is reported in Section 7b.
 
 Both the initial environment validation (`doubleFree` and `CVE-2016-1972`) and the full main experiments for C1 (10 CVEs × 3 repetitions) and C2 (4 reorder programs × 2 schedulers × 3 repetitions) have been completed and verified under `results/`.
 
@@ -196,7 +196,7 @@ Section 2.1). From the repository root on an x86_64 Linux/WSL2 host with Docker:
 make setup        # preflight: Docker, x86_64, pinned commit, SCHED_DEADLINE probe
 make validate     # environment validation (doubleFree + CVE-2016-1972)
 make experiments  # main experiments C1 and C2 (3 repetitions) -- covers RQ1
-make rq           # RQ2 bug finding, RQ3 d x period grid, RQ4 SCHED_DEADLINE overhead
+make rq           # RQ2 bug finding, RQ3 SCHED_DEADLINE overhead, RQ4 d x period grid
 make rq2 / rq3 / rq4   # run a single research question
 make extension    # THE submitted extension: one matrix covering the four CA points
 make figures      # regenerate SVG charts from archived CSVs (no Docker needed)
@@ -237,27 +237,43 @@ single-factor depth-bound sweep (`make extension`, `results/extension-*`), and
 (`make ca`, `results/ca-*`). The single experiment above supersedes them for the
 extension requirement.
 
-## 7b Research questions RQ1–RQ4
+## 7b Research questions RQ1–RQ4 (paper-aligned)
 
 [`docs/RQ_ANALYSIS.md`](docs/RQ_ANALYSIS.md) reports all four research questions
 and maps them to the four presentation Critical-Analysis points (scalability,
-compatibility, security, reproducibility).
+compatibility, security, reproducibility). Numbering follows the paper: the
+paper has three RQs (PDS vs Serial, bug finding, overhead); our fourth question
+is an additional hyperparameter study. An earlier revision of this repo used
+RQ3 for the grid and RQ4 for overhead; the labels were swapped on 2026-11-30
+to match the paper.
 
-- **RQ1** (PDS vs Serial) is covered by C2; schedule reductions of 10%/74%/95.1%
-  on reorder_3/4/5 match the paper exactly.
-- **RQ2** (bug-finding) runs **PERIOD only** on 8 more SCTBench programs: 8/8 bugs
-  found, with 6 of 8 schedule counts identical to the paper's Table 2. The other
-  SOTA tools (PCT/IPB/Maple) were **not run here** — that comparison is handled by
-  other group members; those binaries are also absent from the author image, so
-  the paper's published numbers are used only as an external reference.
-- **RQ3** (d x period sensitivity) sweeps `d`∈{2,3} × period∈{2,3,4,5}: period=2
-  finds no bug, period=3 gives 41 schedules, period≥4 saturates at 225; `d` has
-  no effect in this range.
-- **RQ4** (SCHED_DEADLINE overhead) micro-benchmarks 50 `sched_yield()` calls:
-  1.0006 s under SCHED_DEADLINE vs 0.00023 s under CFS for 1 thread (~4,388x).
+- **RQ1** (paper RQ1, PDS vs Serial) is covered by C2; schedule reductions of
+  10%/74%/95.1% on reorder_3/4/5 match the paper exactly.
+- **RQ2** (paper RQ2, bug-finding) runs **PERIOD only** on 8 more SCTBench
+  programs: 8/8 bugs found, with 6 of 8 schedule counts identical to the paper's
+  Table 2. The other SOTA tools (PCT/IPB/Maple) were **not run here** — that
+  comparison is handled by other group members; those binaries are also absent
+  from the author image, so the paper's published numbers are used only as an
+  external reference.
+- **RQ3** (paper RQ3, runtime overhead) has two parts:
+  1. A `SCHED_DEADLINE` micro-benchmark: 50 `sched_yield()` calls take 1.0006 s
+     under deadline scheduling vs 0.00023 s under CFS for 1 thread (~4,388x).
+  2. A full-scale **PERIOD-only** measurement on all 10 CVEs
+     ([`docs/RQ3_PERIOD_OVERHEAD.md`](docs/RQ3_PERIOD_OVERHEAD.md)): slowdown
+     26,323x–413,067x, median 207,195x. This is a WSL2-specific upper bound,
+     **not** a reproduction of the paper's Figure 7; Pin 2.12 cannot run on
+     kernel 6.18, so IPB/IDB/PCT numbers are unavailable.
+- **RQ4** (additional, d x period sensitivity) sweeps `d`∈{2,3} ×
+  period∈{2,3,4,5}: period=2 finds no bug, period=3 gives 41 schedules,
+  period≥4 saturates at 225; `d` has no effect in this range.
 
-All three new RQ bundles are under `results/rq-*/` and are traceable via
-`make verify`.
+All archived RQ bundles are under `results/rq-*/` and are traceable via
+`make verify`. **Naming note:** the 2026-11-24 bundles were collected with
+collector-side labels where `rq-rq3-*` held the grid and `rq-rq4-*` held the
+overhead; the **top-level directory names were swapped** to match the numbering
+above. Raw subdirectories (`rq3/`, `rq4/`) and JSON keys inside each bundle are
+immutable raw evidence and keep the collector-side labels (internal `rq3` =
+RQ4 grid, internal `rq4` = RQ3 overhead).
 
 ## 8 Figures and further analysis
 
@@ -267,8 +283,12 @@ Generated charts (from the archived CSVs, `python3 -B scripts/make_figures.py`):
 - ![C2: PERIOD vs Serial schedules](figures/fig2_c2_schedules.svg)
 - ![C2: schedule-space reduction](figures/fig3_c2_reduction.svg)
 - ![Extension: first error vs depth bound](figures/fig4_extension_depth.svg)
-- ![RQ3: schedules vs period bound](figures/fig5_rq3_grid.svg)
-- ![RQ4: SCHED_DEADLINE vs CFS overhead](figures/fig6_rq4_overhead.svg)
+- ![RQ3: SCHED_DEADLINE vs CFS overhead](figures/fig5_rq3_overhead.svg)
+- ![RQ4: schedules vs period bound](figures/fig6_rq4_grid.svg)
+- ![RQ3: PERIOD-only overhead on 10 CVEs](figures/fig9_rq3_period_overhead.svg)
 - ![CA1: scalability by threads and cores](figures/fig7_ca_scalability.svg)
 - ![CA3: SCHED_DEADLINE privilege boundary](figures/fig8_ca_security.svg)
 
+The Paper-vs-Ours tables, quantified discrepancies, limitations, and the
+contribution / AI-usage statements are in
+[`docs/RESULTS_ANALYSIS.md`](docs/RESULTS_ANALYSIS.md).

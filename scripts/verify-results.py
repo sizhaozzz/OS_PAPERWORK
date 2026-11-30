@@ -80,7 +80,11 @@ def verify_single_report(report):
 
 
 def verify_rq_report(report):
-    """Verify an RQ2/RQ3/RQ4 bundle against its raw logs."""
+    """Verify an RQ2/RQ3/RQ4 bundle against its raw logs.
+
+    Internal keys rq3/rq4 are collector-side labels: rq3 = RQ4 grid,
+    rq4 = RQ3 overhead. Kept for compatibility with archived bundles.
+    """
     summary = json.loads((report / "rq_summary.json").read_text())
     require("PASS: SCHED_DEADLINE" in (report / "rq.log").read_text(),
             report.name + ": scheduler probe missing")
@@ -96,7 +100,7 @@ def verify_rq_report(report):
             require(parsed["schedules"] in (cfg["schedules_mean"], round(cfg["schedules_mean"])),
                     report.name + ": RQ2 schedule mismatch in " + log.name)
             count += 1
-    # RQ3: re-parse each (d, period) log; a valid config must have >0 schedules
+    # Internal rq3 = RQ4 grid: re-parse each (d, period) log; a valid config must have >0 schedules
     # for found bugs, and the count must match the summary.
     for cfg in summary.get("rq3", []):
         d, p = cfg["bug_depth_d"], cfg["period_bound"]
@@ -104,11 +108,11 @@ def verify_rq_report(report):
             log = report / "rq3" / "reorder_5-d{}-p{}-rep{}.log".format(d, p, rep)
             parsed = parse_experiment_log(log, 10000)
             require(parsed["schedules"] in (cfg["schedules_mean"], round(cfg["schedules_mean"])),
-                    report.name + ": RQ3 schedule mismatch in " + log.name)
+                    report.name + ": RQ4/grid schedule mismatch in " + log.name)
             count += 1
-    # RQ4: every group must have >= 1 sample.
+    # Internal rq4 = RQ3 overhead: every group must have >= 1 sample.
     for cfg in summary.get("rq4", []):
-        require(cfg["reps"] >= 1, report.name + ": empty RQ4 group")
+        require(cfg["reps"] >= 1, report.name + ": empty RQ3/overhead group")
         count += cfg["reps"]
     require(count > 0, report.name + ": no runnable RQ data")
     print("{} : verified {} RQ runs (rq2={}, rq3={}, rq4={})".format(

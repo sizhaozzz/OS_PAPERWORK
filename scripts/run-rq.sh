@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Host wrapper for the RQ2/RQ3/Critical-Analysis experiment suite.
+# Host wrapper for the RQ2/RQ3/RQ4 experiment suite (paper-aligned labels).
 # Mirrors run-experiments.sh: x86_64 Linux/WSL2 + Docker, pinned author image.
 set -Eeuo pipefail
 

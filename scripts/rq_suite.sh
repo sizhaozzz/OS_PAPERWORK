@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# In-container experiments for the four research questions:
+# In-container experiments for the four research questions (paper-aligned labels):
 #   RQ1: Parallel scheduler (PDS) vs Serial (SS) -- covered by C2, not re-run here.
 #   RQ2: PERIOD bug-finding on more SCTBench workloads (vs paper's SOTA numbers).
-#   RQ3: Hyperparameter sensitivity -- grid of bug depth d x period bound.
-#   RQ4: Runtime overhead of the Linux SCHED_DEADLINE scheduling mechanism.
+#   RQ3: Runtime overhead of the Linux SCHED_DEADLINE scheduling mechanism (paper RQ3).
+#   RQ4: Hyperparameter sensitivity -- grid of bug depth d x period bound (extra).
+# NOTE: suite ids below are semantic (grid / overhead) so that raw logs stay
+# unambiguous; archived bundles from 2026-11-24 retain their collector-side
+# rq3=/rq4= labels in raw subdirectories and JSON keys for traceability.
 # Mirrors the proven build/run pattern from run_claims.sh / extension.sh.
 set -Eeuo pipefail
 
-SUITE="all"          # all | rq2 | rq3 | rq4
+SUITE="all"          # all | rq2 | grid | overhead
 REPS=1
 RUNS_LIMIT=5000
 CASE_TIMEOUT=240
@@ -115,7 +118,7 @@ run_invocation() {
         cd "$work_dir"
         rm -rf out_*
         set +e
-        # The patched RQ3 runner lives outside tool/DBDS, so make its sibling
+        # The patched grid runner lives outside tool/DBDS, so make its sibling
         # modules (interleaving, sched, ipc, ...) importable.
         env PYTHONPATH="$ROOT_DIR/tool/DBDS${PYTHONPATH:+:$PYTHONPATH}" \
             $extra_env timeout --kill-after=10 "$timeout_s" \
@@ -147,9 +150,9 @@ if [[ "$SUITE" == "all" || "$SUITE" == "rq2" ]]; then
     done
 fi
 
-# ---------------------------------------------------------------- RQ3
-if [[ "$SUITE" == "all" || "$SUITE" == "rq3" ]]; then
-    echo "=== RQ3: hyperparameter sensitivity (bug depth d x period bound) ==="
+# ---------------------------------------------------------------- RQ4 / grid
+if [[ "$SUITE" == "all" || "$SUITE" == "grid" ]]; then
+    echo "=== RQ4 (extra): hyperparameter sensitivity (bug depth d x period bound) ==="
     # Patch a runner variant that decouples period_limit from bugDepth via env.
     patched="$work/run_PDS_period.py"
     python3 - <<PY
@@ -180,7 +183,7 @@ PY
                     tag="d${d}-p${p}-rep${rep}"
                     rep_dir="$work/rq3/${prog}/${tag}"
                     cp -a "$bld" "$rep_dir"
-                    echo "--- [RQ3] $prog d=$d period=$p rep=$rep ---"
+                    echo "--- [RQ4/grid] $prog d=$d period=$p rep=$rep ---"
                     run_invocation "$rep_dir" "$patched" "$d" "$bin_name" \
                         "$report/rq3/${prog}-${tag}.log" "$CASE_TIMEOUT" "$RUNS_LIMIT" \
                         "PERIOD_OVERRIDE=$p"
@@ -190,9 +193,9 @@ PY
     fi
 fi
 
-# ---------------------------------------------------------------- RQ4
-if [[ "$SUITE" == "all" || "$SUITE" == "rq4" ]]; then
-    echo "=== RQ4: SCHED_DEADLINE kernel scheduling overhead ==="
+# ---------------------------------------------------------------- RQ3 / overhead
+if [[ "$SUITE" == "all" || "$SUITE" == "overhead" ]]; then
+    echo "=== RQ3: SCHED_DEADLINE kernel scheduling overhead (paper RQ3) ==="
     # Micro-benchmark: N threads each perform Y yield() calls. Compare wall-clock
     # with plain CFS scheduling vs all threads pinned to SCHED_DEADLINE.
     cat > "$report/rq4/deadline_overhead.c" <<'C'
@@ -260,7 +263,7 @@ C
     for nt in 1 4; do
         for mode in 0 1; do
             for rep in 1 2 3; do
-                echo "--- [RQ4] threads=$nt deadline=$mode rep=$rep ---"
+                echo "--- [RQ3/overhead] threads=$nt deadline=$mode rep=$rep ---"
                 "$report/rq4/deadline_overhead" "$nt" 50 "$mode" \
                     >> "$report/rq4/overhead.log" 2>&1 || \
                     echo "threads=$nt deadline=$mode rep=$rep FAILED" >> "$report/rq4/overhead.log"
