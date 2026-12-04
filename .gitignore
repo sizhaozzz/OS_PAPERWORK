@@ -1,0 +1,27 @@
+# Byte-compiled Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Build and instrumentation outputs produced inside benchmark directories
+*.bc
+*.o
+*.so
+*.out
+ConConfig.*
+
+# Runtime exploration outputs (the archived copies under results/ are tracked)
+out_*/
+Errors/
+*.tmp
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local virtual environments and secrets
+.venv/
+venv/
+.env
+*.pem
