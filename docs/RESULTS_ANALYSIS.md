@@ -104,18 +104,21 @@ a longer timeout in a follow-up run.
   released image, so the RQ2 comparison uses the paper's published numbers as
   the external reference.
 
-## 4. Contribution statement (template - fill in before submission)
+## 4. Contribution statement
 
-> [Member A, student ID] contributed to [tasks].
-> [Member B, student ID] contributed to [tasks].
-> [Member C, student ID] contributed to [tasks].
-> [Member D, student ID] contributed to [tasks].
+> Zhang Yutang, 1240035913, contributed to RQ2-RQ4 and the submitted extension:
+> PERIOD-only bug finding on eight additional SCTBench programs (8/8 bugs found,
+> six schedule counts matching paper Table 2), the d x period sensitivity grid,
+> the PERIOD-only overhead measurement, and the single five-program extension
+> matrix. PCT/IPB/Maple baselines were handled by other group members.
+> Bao Chao, 1240026219, contributed to setting up the initial environment and
+> implementing the other RQ2 methods.
+> Liu Junchen, 1240036831, contributed to the RQ1 code and its visualizations.
+> Zhou Xu, 1240026361, contributed nine PERIOD runs on eight SCTBench programs
+> and corrected the RQ2 schedule metrics (commits bf5511d and 6d3cbab).
 > All members reviewed the final report and results.
 
-Each member must also make substantive commits from their own GitHub account,
-and every commit message must include the member's student ID and full name.
-
-## 5. AI usage statement (template - review and adjust to the facts)
+## 5. AI usage statement
 
 > Generative AI tools (WorkBuddy, powered by Tencent Hunyuan Hy) were used to
 > assist with summarising the paper, preparing reproduction scripts (environment
