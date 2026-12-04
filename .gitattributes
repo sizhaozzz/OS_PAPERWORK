@@ -1,0 +1,13 @@
+# Normalize line endings for shell scripts and text sources
+*.sh text eol=lf
+*.py text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.log text eol=lf
+
+# Binary artifacts that must never be line-ending converted
+*.docx binary
+*.png binary
+*.pdf binary
